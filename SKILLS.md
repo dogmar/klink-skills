@@ -14,7 +14,7 @@ Text after `//` is your own note. Both survive updates. My own skills (real fold
 - [x] **grill-with-docs** — A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go. `vendor/mattpocock/skills/engineering/grill-with-docs`
 - [x] **implement** — Implement a piece of work based on a spec or set of tickets. `vendor/mattpocock/skills/engineering/implement`
 - [x] **implement-spec** — Implement the result of /to-spec and /to-tickets in code. `vendor/mattpocock/skills/engineering/implement-spec`
-- [x] **improve-codebase-architecture** — Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. `vendor/mattpocock/skills/engineering/improve-codebase-architecture`
+- [x] **improve-codebase-architecture** — Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick. `vendor/mattpocock/skills/engineering/improve-codebase-architecture` // improve-game-architecture reads its HTML-REPORT.md
 - [x] **pr** — Use when writing a PR body. `vendor/mattpocock/skills/engineering/pr`
 - [x] **prototype** — Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what… `vendor/mattpocock/skills/engineering/prototype`
 - [x] **research** — Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched… `vendor/mattpocock/skills/engineering/research`
