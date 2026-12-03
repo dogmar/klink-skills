@@ -55,6 +55,10 @@ Text after `//` is your own note. Both survive updates. My own skills (real fold
 - [x] **wait-what** — Stop. That last message did not land: re-pitch it. `vendor/mattpocock/skills/productivity/wait-what`
 - [x] **writing-for-agents** — Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. `vendor/mattpocock/skills/productivity/writing-for-agents`
 
+## oaustegard
+
+- [x] **declauding** — Load it unasked at the start of any task whose deliverable is prose another person will read (PR description, commit message, README, doc, postmortem, blog p… `vendor/oaustegard/skills/declauding`
+
 ## t3dotgg
 
 - [x] **babysit-pr** — Monitor a pull request through review and CI. Use when the user asks to monitor, watch, or babysit a PR. `vendor/t3dotgg/skills/babysit-pr`
