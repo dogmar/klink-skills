@@ -12,6 +12,9 @@ your code in a loop.
 Make the most minimal possible changes to appease the Sol reviewers. Be careful
 of scope creep and don't be scared to push back.
 
+When no route runs Sol, the backup reviewer runs instead (section 2). Below,
+"Sol" means whichever reviewer runs.
+
 ## Budget
 
 - Default: 3 rounds total. Round 1 is full. Later rounds check only
@@ -54,8 +57,16 @@ only if exposed. Use `delegate_task` every round (`role: "review"`,
 
 If T3 tools are not listed, try one direct capability call. Outside T3, use
 a native Sol subagent and keep its ID. In Claude Code, use a custom subagent
-only if it is set up to run Sol. If no route runs Sol, report the blocker. Do
-not substitute a model.
+only if it is set up to run Sol.
+
+Backup: if no route runs Sol, use the latest Claude Sonnet (`claude-sonnet-5-5`
+as of 2026-12). It is the Claude model priced like the latest Sol
+(`gpt-6.2-sol` and Sonnet 5.5 both $2 in / $10 out per 1M tokens, $0.10 cached);
+if prices move, pick the Claude model whose price matches Sol's instead. In T3,
+`delegate_task` with the Claude provider and that model; in Claude Code, the
+`Agent` tool with `model: "sonnet"`. Keep everything else in this loop the same.
+Skip the backup and report the blocker only when the user asked for Sol by name
+or said no substitute.
 
 Do not edit scoped files while review runs. Wait for the notice. Do not
 poll or start a second reviewer. Timeout, error, or no reply is not
@@ -111,9 +122,10 @@ Do not push during the loop. Push after agreement only if the user asked
 to push, ship, or update the PR. If you push to a PR, add above the model
 blurb:
 
-`Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved`.
+`Reviewed with sol-loop: <N> rounds with <model>. Verdict: approved`.
 
 Add `on <effort>` only if verified.
 
-Report: rounds, model, what Sol changed, diff size before/after, fixed and
-declined findings with reasons, usage if exposed (else say not), pushed or not.
+Report: rounds, model (say so when the backup ran, and why), what Sol
+changed, diff size before/after, fixed and declined findings with reasons,
+usage if exposed (else say not), pushed or not.
