@@ -63,9 +63,10 @@ Text after `//` is your own note. Both survive updates. My own skills (real fold
 ## t3dotgg
 
 - [x] **babysit-pr** — Monitor a pull request through review and CI. Use when the user asks to monitor, watch, or babysit a PR. `vendor/t3dotgg/skills/babysit-pr`
+- [x] **catch-up** — Trigger this if the user says 'catch up' or 'catch me up'. `vendor/t3dotgg/skills/catch-up`
 - [x] **council** — Trigger this if the user says 'council'. `vendor/t3dotgg/skills/council` // Asks three models from three different AI providers to review your work at once
 - [x] **file-pr** — File a concise pull request. Use when the user asks to file, open, or create a PR. `vendor/t3dotgg/skills/file-pr`
-- [ ] **full-send** — Trigger this if the user says 'full send'. `vendor/t3dotgg/skills/full-send` // Hands-off: the agent finishes the work all the way to a merged PR
+- [x] **full-send** — Trigger this if the user says 'full send'. `vendor/t3dotgg/skills/full-send` // Hands-off: the agent finishes the work all the way to a merged PR
 - [x] **full-stop** — Trigger this if the user says 'full stop', even as a closing "Full stop." that reads like emphasis. `vendor/t3dotgg/skills/full-stop` // Same as full-send, but stops at a PR that's ready to merge (reads full-send's file)
 - [x] **leaving-pr-comments** — Use whenever leaving comments on GitHub. `vendor/t3dotgg/skills/leaving-pr-comments` // Labels every GitHub comment the agent leaves as written by the agent for you
 - [x] **modernize** — For getting old prs up to date. Use when asked to rebase a pr or "modernize". `vendor/t3dotgg/skills/modernize`
