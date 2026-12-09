@@ -32,7 +32,7 @@ Text after `//` is your own note. Both survive updates. My own skills (real fold
 - [ ] **chief-of-staff** — Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread. `vendor/mattpocock/skills/in-progress/chief-of-staff`
 - [ ] **claude-handoff** — Hand the current conversation off to a fresh background agent that picks up the work immediately. `vendor/mattpocock/skills/in-progress/claude-handoff`
 - [ ] **loop-me** — Grill me about specs for the workflows I want to build, within this workspace. `vendor/mattpocock/skills/in-progress/loop-me`
-- [ ] **perfect-docs** — The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, e… `vendor/mattpocock/skills/in-progress/perfect-docs`
+- [x] **perfect-docs** — The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, e… `vendor/mattpocock/skills/in-progress/perfect-docs`
 - [ ] **setup-ts-deep-modules** — Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entr… `vendor/mattpocock/skills/in-progress/setup-ts-deep-modules`
 - [ ] **software-factory** — Shared language for designing a software factory: the tasks it runs and the services it plugs into. `vendor/mattpocock/skills/in-progress/software-factory`
 - [ ] **writing-beats** — Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it. `vendor/mattpocock/skills/in-progress/writing-beats`
