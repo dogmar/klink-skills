@@ -20,3 +20,4 @@ Run typesail through the project's package manager, the one whose lockfile is in
 The request names a mode (`typography init`), or pick the one that fits what the user asked. Each mode's steps are in its own file beside this one: read that file and follow it.
 
 - **`init`**: set typesail up in a project that doesn't have it yet. [init.md](init.md)
+- **`add-use`**: add a use, a new kind of text with its sizes and weights, to a project that has typesail. [add-use.md](add-use.md)
