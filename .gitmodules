@@ -1,0 +1,4 @@
+[submodule "vendor/typesail"]
+	path = vendor/typesail
+	url = https://github.com/klink-ing/typesail.git
+	branch = main
