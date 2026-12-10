@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Sync SKILLS.md ticks into skills/, then symlink every skill in ./skills into each
-# agent's user-level skills directory.
+# Check out the vendor/ submodules, sync SKILLS.md ticks into skills/, then symlink every
+# skill in ./skills into each agent's user-level skills directory.
 #
 # Default targets:
 #   ~/.claude/skills   Claude Code
@@ -15,6 +15,11 @@ if [ "$#" -gt 0 ]; then
 else
   targets=("$HOME/.claude/skills" "$HOME/.agents/skills")
 fi
+
+# vendor/typesail is a git submodule, empty in a clone made without --recurse-submodules.
+# Check it out at the commit this repo pins before sync reads vendor/, or sync drops
+# typesail's skills from SKILLS.md.
+git -C "$repo" submodule update --init
 
 python3 -I "$repo/scripts/skills.py" sync
 python3 -I "$repo/scripts/skills.py" apply

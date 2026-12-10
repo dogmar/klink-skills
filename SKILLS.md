@@ -72,3 +72,7 @@ Text after `//` is your own note. Both survive updates. My own skills (real fold
 - [x] **modernize** — For getting old prs up to date. Use when asked to rebase a pr or "modernize". `vendor/t3dotgg/skills/modernize`
 - [x] **sol-loop** — Use when the user says "sol loop". `vendor/t3dotgg/skills/sol-loop` // Has OpenAI's GPT Sol review your changes in a loop, 3 rounds by default
 - [x] **takeover** — Take over existing work. Use when the user asks to take over a PR, branch, or agent thread, or requests a takeover. `vendor/t3dotgg/skills/takeover`
+
+## typesail
+
+- [x] **typography** — Set up and maintain typesail (@klinking/typesail), the typography system for Tailwind v4, in a project. Use when the user wants to set typesail up, upgrade i… `vendor/typesail/skills/typography`
