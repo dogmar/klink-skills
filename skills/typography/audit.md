@@ -2,25 +2,17 @@
 
 Report how far a project is from typesail's rules: the lint's reports grouped by rule and file, the legacy classes left, whether the generated files are current, and what the lint setup is missing. The audit is read-only. Every command below either writes nothing or writes outside the project, and the fixes go in the report for the user to make or ask for.
 
-`typesail generate` writes files unless `--check` is among its flags, whatever else you pass, `--help` included. In this mode, run it with `--check`, or with `--out` set to an empty folder outside the project.
+In this mode, run `typesail generate` with `--check` ([Generated files](https://github.com/klink-ing/typesail#generated-files)), or with `--out` set to an empty folder outside the project.
 
 ## 1. Survey
 
-Find each of these, and note it for the later steps:
-
-- **Package manager**: the one whose lockfile is in the repo.
-- **Config**: `typography.config.ts`, or the file the generate script passes to `--config`. Without a config or an `@klinking/typesail` dependency, typesail isn't set up here: stop and offer `init`.
-- **Out dir**: the generate script's `--out`, or the config's folder without one ([Generated files](https://github.com/klink-ing/typesail#generated-files)).
-- **typesail version**: the one installed, from `node_modules/@klinking/typesail/package.json`.
-- **Linter**: ESLint or oxlint, its version, its config file, the package script that runs it, and the paths that script lints.
-- **CI**: the workflow job that runs the project's checks.
-- **Baseline**: the output of `git status --porcelain --ignored`, saved to a file outside the project. That file's time is the audit's start, for step 6.
+[Survey](SKILL.md#survey) every item, the linter's version among them. Then save the **baseline**: the output of `git status --porcelain --ignored`, in a file outside the project. That file's time is the audit's start, for step 6.
 
 Done when every item has a value or "none", and the baseline is saved.
 
 ## 2. Check the generated files
 
-Run `<package manager> typesail generate --out <out dir> --check`, with the generate script's `--config` if it passes one.
+Run the check command, or without a generate script, `<package manager> typesail generate --out <out dir> --check`.
 
 - Exit 0: the files are current.
 - Exit 1 with "out of date": note the files it names. To see what changed, create an empty folder outside the project, run the same command with `--out <that folder>` instead of `--check`, and diff that folder's `typography.md` and `typography.css` against the out dir's. Leave out that run's warning about the Tailwind entry and its other two files: they differ because of where they were written, not because of the change. The fix is to run the generate script and commit the result. When `typography.classes.json` is among the files named, the lint in step 4 reads a stale manifest: its reports follow the old config.
@@ -35,10 +27,10 @@ Done when you have the exit status, the files it names, its warnings, and the CI
 Compare the project's lint setup with the README's for its linter ([ESLint](https://github.com/klink-ing/typesail#eslint), [oxlint](https://github.com/klink-ing/typesail#oxlint), [Settings](https://github.com/klink-ing/typesail#settings)), item by item:
 
 - **Version**: the linter meets the floor in [Lint](https://github.com/klink-ing/typesail#lint).
-- **Plugin**: loaded by its package name, `@klinking/typesail/lint`.
-- **Manifest**: `settings.typesail.manifest` is `<out dir>/typography.classes.json`, relative to where the lint script runs, and the file exists.
+- **Plugin**: loaded as the README's setup loads it.
+- **Manifest**: `settings.typesail.manifest` points at the out dir's `typography.classes.json` ([Settings](https://github.com/klink-ing/typesail#settings) says what the path is relative to), and the file exists.
 - **Rules**: all three [rules](https://github.com/klink-ing/typesail#rules) are on. Note any `allow` option on `no-raw-type-utilities`: what it allows goes unreported.
-- **Coverage**: search the tracked files, leaving out the config and the generated files, for class attributes and calls to class helpers. Check that the lint reaches each JavaScript or TypeScript file among them, through the lint script's paths, ESLint's `files` and `ignores`, or oxlint's `ignorePatterns`; one it misses is a gap. List every file with classes that the lint can't read ([Lint](https://github.com/klink-ing/typesail#lint) says what it reads), such as HTML, Vue, Svelte, Astro or MDX, as out of its reach: no setting closes that, and step 5 searches them instead.
+- **Coverage**: search the tracked files, leaving out the config and the generated files, for class attributes and calls to class helpers. Check that the lint reaches each JavaScript or TypeScript file among them, through the lint script's paths, ESLint's `files` and `ignores`, or oxlint's `ignorePatterns`; one it misses is a gap. List every file with classes in a language the lint can't read ([Lint](https://github.com/klink-ing/typesail#lint) says which it reads) as out of its reach: no setting closes that, and step 5 searches them instead.
 - **Class helpers**: each function the project calls to build class lists is in `settings.typesail.callees`, each attribute that takes classes is in `attributes`, and each variable of classes the lint should check matches `variables` ([Where classes are read](https://github.com/klink-ing/typesail#where-classes-are-read)).
 - **Theme**: the config sets `tailwind.css` ([Tailwind](https://github.com/klink-ing/typesail#tailwind)), so the lint knows the type utilities the project's theme adds.
 - **Disable comments**: count the `eslint-disable` and `oxlint-disable` comments that name a `typesail/` rule, by file, and check each against the case [`heading-needs-style`](https://github.com/klink-ing/typesail#rules) gives for one. Any other hides a report.
