@@ -20,3 +20,4 @@ Run typesail through the project's package manager, the one whose lockfile is in
 The request names a mode (`typography init`), or pick the one that fits what the user asked. Each mode's steps are in its own file beside this one: read that file and follow it.
 
 - **`init`**: set typesail up in a project that doesn't have it yet. [init.md](init.md)
+- **`sync`**: move the project's pinned typesail to a newer version, and make the changes its release notes call for. [sync.md](sync.md)
