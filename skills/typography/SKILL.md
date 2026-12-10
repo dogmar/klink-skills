@@ -21,3 +21,4 @@ The request names a mode (`typography init`), or pick the one that fits what the
 
 - **`init`**: set typesail up in a project that doesn't have it yet. [init.md](init.md)
 - **`audit`**: report how far a project is from typesail's rules, changing nothing. [audit.md](audit.md)
+- **`add-use`**: add a use, a new kind of text with its sizes and weights, to a project that has typesail. [add-use.md](add-use.md)
